@@ -12,6 +12,11 @@ The [NVIDIA Brev](https://brev.nvidia.com/) platform provides you a one stop men
 To get up and running with NVIDIA CUDA-X libraries for data science on Brev, create a Brev Launchable that runs the
 RAPIDS container, then deploy an instance from it.
 
+If you only need one or two libraries, such as cuDF, you can use a Brev instance in VM Mode instead and install
+them with `pip`. See [Customizing Your Environment](https://docs.nvidia.com/brev/latest/concepts/environments)
+in the Brev docs, and find the package names in the
+[release selector](https://docs.nvidia.com/datascience/install/#selector).
+
 Brev Launchables are shareable environment configurations that combine code, containers, and compute into a single
 portable recipe. You can also use them to set up a custom environment for a blueprint, like
 our [Single-cell Analysis Blueprint](https://github.com/NVIDIA-AI-Blueprints/single-cell-analysis-blueprint/).
@@ -241,7 +246,7 @@ you delete the environment.
 
 ## Resources and tips
 
-- [Brev Docs](https://brev.dev/)
+- [Brev Docs](https://docs.nvidia.com/brev/)
 - Please note: Git is not preinstalled in the RAPIDS container, but can be installed into the container when it is running using
 
 ```bash
