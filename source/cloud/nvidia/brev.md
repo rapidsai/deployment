@@ -9,67 +9,35 @@ The [NVIDIA Brev](https://brev.nvidia.com/) platform provides you a one stop men
 
 ## Brev Instance Setup
 
-There are two options to get you up and running with NVIDIA CUDA-X libraries for data science in a few steps, thanks to the Brev CUDA-X quickstart:
-
-1. Brev GPU Environments - quickly get the GPU, across most clouds, to get your work done.
-2. Brev Launchables - quickly create one-click starting, reusable instances that you customized to your MLOps needs.
-
-### Option 1. Setting up your Brev GPU Environment
-
-1. Sign in to [Brev](https://brev.nvidia.com/org). On the "Compute" page, click "Create a cloud instance" to open the "Create Environment" page.
-
-![Screenshot of the "Compute" page with the "Create a cloud instance" button](/_static/images/platforms/brev/brev-gpu-env.png)
-
-2. Choose a compute type. Pick a GPU from the "Family" list, keep the GPU count at `1×`, then pick one of the options below it.
-   These options differ in cloud provider, CPU, RAM and price.
-
-```{hint}
-New users commonly choose `L4` GPUs for trying things out.
-```
-
-![Screenshot of the "Create Environment" page with the "Family" list, GPU count and options](/_static/images/platforms/brev/brev-compute.png)
-
-3. Select the "Edit" button to change the software configuration container or runtime (the default is "VM Mode w/ Jupyter")
-
-![Screenshot of the "Editing container or runtime" UI](/_static/images/platforms/brev/brev-edit-software-config.png)
-
-4. Select "Single Container", choose the RAPIDS release, python and CUDA versions, under the "NVIDIA RAPIDS" Container
-   selector and hit "Apply".
-
-![Screenshot showing "Single Container" highlighted](/_static/images/platforms/brev/brev-single-container.png)
-
-5. Give your instance a name and hit "Deploy".
-
-![Screenshot of the instance creation summary with the rapidsai/base image and the "Deploy" button](/_static/images/platforms/brev/brev-deploy.png)
-
-```{note}
-The first deploy can take around 15-20 minutes, and "Open Notebook" stays greyed out until the container shows "Built".
-```
-
-### Option 2. Setting up your Brev Launchable
+To get up and running with NVIDIA CUDA-X libraries for data science on Brev, create a Brev Launchable that runs the
+RAPIDS container, then deploy an instance from it.
 
 Brev Launchables are shareable environment configurations that combine code, containers, and compute into a single
-portable recipe. This option is most applicable if you want to set up a custom environment for a blueprint, like
+portable recipe. You can also use them to set up a custom environment for a blueprint, like
 our [Single-cell Analysis Blueprint](https://github.com/NVIDIA-AI-Blueprints/single-cell-analysis-blueprint/).
-However, you can use this to create quick-start templates for many different kinds of projects when you want users to
+They also work as quick-start templates for many different kinds of projects when you want users to
 drop into an environment that is ready to go (e.g. tutorials, workshops, demos, etc.).
 
 You can read more about Brev Launchables in the [Launchables documentation](https://docs.nvidia.com/brev/concepts/launchables).
 
 Go to [Brev's Launchable Creator](https://brev.nvidia.com/launchables/create) (requires an account) and follow the instructions for all of the sections below
 
-#### Details
+### Details
 
 Give your Launchable a name and, optionally, a description.
 
-#### Default Hardware Configuration
+### Default Hardware Configuration
 
 Choose a GPU instance type and set the disk storage. People deploying your Launchable can pick a different
 configuration, so this is the default rather than a fixed choice.
 
+```{hint}
+New users commonly choose `L4` GPUs for trying things out.
+```
+
 ![Screenshot of the "Default hardware configuration" UI](/_static/images/platforms/brev/brev-launchable-hardware-config.png)
 
-#### Software Configuration
+### Software Configuration
 
 Select Docker Compose, then provide a `docker-compose.yaml` by URL or from a local file, which gets validated.
 
@@ -108,7 +76,7 @@ services:
 
 ![Screenshot of the "Software configuration" UI with "Docker Compose" selected](/_static/images/platforms/brev/brev-launchable-software-config.png)
 
-#### Source
+### Source
 
 Choose how to provide code files: no code files, a public git repository, or code already embedded in your container.
 
@@ -116,14 +84,14 @@ A git repository is cloned onto the instance at `/home/ubuntu/<name_of_your_gith
 
 ![Screenshot of the "Source" UI with "I have code files in a git repository" selected](/_static/images/platforms/brev/brev-launchable-source.png)
 
-#### Network
+### Network
 
 Add a Secure Link for port `8888`. This gives JupyterLab a public URL fronted by NVIDIA authentication. The Secure
 Link name becomes part of that URL, so a name like `jupyter` is easier to recognise later.
 
 ![Screenshot of the "Network" UI with a Secure Link on port 8888](/_static/images/platforms/brev/brev-launchable-network.png)
 
-#### Launch Parameters
+### Launch Parameters
 
 This is an optional step. Launch parameters collect values when someone deploys your Launchable and expose them as environment variables during container startup.
 
@@ -136,14 +104,14 @@ environment:
 
 ![Screenshot of the "Launch parameters" UI with an EXTRA_CONDA_PACKAGES parameter](/_static/images/platforms/brev/brev-launchable-launch-parameters.png)
 
-#### View Access
+### View Access
 
 Choose whether the Launchable is visible to your organization or to anyone with the link.
 Then create the Launchable.
 
 ![Screenshot of the "View access" UI](/_static/images/platforms/brev/brev-launchable-view-access.png)
 
-#### Deploying the Launchable
+### Deploying the Launchable
 
 Once created, the Launchable has its own page, which is where you can deploy an instance from and share it for broader use. From there you can change the instance type, adjust the storage, fill in any launch parameters, name the instance, and deploy.
 
@@ -174,7 +142,7 @@ There are a few ways to access your instance:
 
 ### 1. Jupyter Notebook
 
-Once the container shows "Built", click "Open Notebook" on the environment page. Brev sends you to an NVIDIA sign-in
+Once the instance is "Ready", click "Open Notebook" on the environment page. Brev sends you to an NVIDIA sign-in
 page before JupyterLab opens.
 
 ![Screenshot of the environment page with the container "Built" and the "Open Notebook" button](/_static/images/platforms/brev/brev8.png)
