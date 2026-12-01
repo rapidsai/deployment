@@ -5,11 +5,11 @@ review_priority: "p1"
 
 # marimo notebooks on molab
 
-[molab](https://molab.marimo.io) is a hosted service for running
-[marimo](https://marimo.io) notebooks in the cloud. A molab notebook can use an
-NVIDIA RTX Pro 6000 (Blackwell) GPU, which you can turn on from the notebook
-editor. See the [molab documentation](https://docs.marimo.io/guides/molab/)
-for current usage limits.
+[molab](https://molab.marimo.io) is a free hosted service for running
+[marimo](https://marimo.io) notebooks in the cloud. You can attach an NVIDIA
+RTX Pro 6000 (Blackwell) GPU to any molab notebook from the notebook editor.
+See the [molab documentation](https://docs.marimo.io/guides/molab/) for the
+current GPU options and usage limits.
 
 ## Create a GPU notebook
 
@@ -26,8 +26,8 @@ for current usage limits.
 
 ## Install the libraries
 
-marimo notebooks don't support `%pip` magics. Install the libraries from the
-**Packages** panel instead.
+The `%pip` magic doesn't work in marimo notebooks. Install the libraries from
+the **Packages** panel instead.
 
 1. Select the cube icon in the sidebar to open the **Packages** panel.
 1. Paste the following line into the package input and select **Add**.
@@ -55,8 +55,10 @@ marimo notebooks don't support `%pip` magics. Install the libraries from the
    ---
    ```
 
-1. Restart the kernel so that Python picks up the new libraries. Select the
-   menu icon in the top right of the notebook, then select **Restart kernel**.
+1. Restart the kernel to ensure Python recognizes the newly installed
+   libraries. Select the menu icon in the top right of the notebook, then
+   select **Restart kernel**.
+
    Without a restart, `import cudf` fails with
    `ModuleNotFoundError: No module named 'numba.cuda.core'`.
 
@@ -79,25 +81,22 @@ Enter the following code in a notebook cell and run it:
 
 ```python
 import cudf
+import cuml
 
 gdf = cudf.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
-gdf
+print(gdf.sum())
 ```
 
-The cell displays the DataFrame:
+The cell should produce the following output:
 
-```{figure} /_static/images/platforms/molab/verify-output.png
----
-alt: molab notebook cell displaying a cuDF DataFrame with columns a and b
-width: 520px
-align: center
----
+```text
+a     6
+b    15
+dtype: int64
 ```
 
-This confirms that cuDF can use the GPU. cuML is ready to import in the same
-notebook. If the cell fails,
-check that the GPU is turned on and that you restarted the kernel after
-installing.
+This confirms that cuDF and cuML can use the GPU. If the cell fails, check that
+the GPU is turned on and that you restarted the kernel after installing.
 
 To get started with cuDF, work through
 [10 Minutes to cuDF](https://docs.nvidia.com/cudf/latest/cudf/10min/).
