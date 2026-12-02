@@ -57,27 +57,6 @@ Next we need to connect to the VM.
 
 ```
 
-````{note}
-If you still can't perform the docker commands, and you get this message
-
-```text
-permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
-```
-
-It's an issue with adding your user to the docker group.
-
-```bash
-sudo usermod -aG docker $USER
-```
-
-Exit your terminal to log out and then get back in via SSH, and check `docker` is in groups running:
-
-```bash
-groups
-```
-If docker is there, now you will be able to run the docker commands above.
-````
-
 ## Verify the installation
 
 ```{include} ../../_includes/test-rapids-docker-vm.md
