@@ -3,7 +3,7 @@ short_title: "Kaggle"
 review_priority: "p1"
 ---
 
-# NVIDIA CUDA-X libraries for data science on Kaggle
+# Kaggle
 
 [Kaggle Notebooks](https://www.kaggle.com/code) provide hosted Jupyter notebooks
 with GPU accelerators. The latest Kaggle notebook environment includes
