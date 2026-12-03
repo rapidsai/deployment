@@ -3,11 +3,11 @@ short_title: "Colab"
 review_priority: "p0"
 ---
 
-# NVIDIA CUDA-X libraries for data science on Google Colab
+# Google Colab
 
 ## Overview
 
-cuDF is preinstalled on Google Colab and instantly accelerates Pandas with zero code changes. [You can quickly get started with our tutorial notebook](https://nvda.ws/rapids-cudf). This guide is applicable for users who want to utilize the full suite of NVIDIA CUDA-X libraries for Data Science for their workflows. It is broken into two sections:
+cuDF and cuML are preinstalled on Google Colab and instantly accelerates Pandas and scikit-learn with zero code changes. You can quickly get started with our [`cudf.pandas` tutorial](https://nvda.ws/rapids-cudf) or our [`cuml.accel` tutorial](https://colab.research.google.com/github/rapidsai-community/showcase/blob/main/getting_started_tutorials/cuml_sklearn_colab_demo.ipynb). This guide is applicable for users who want to utilize the full suite of NVIDIA CUDA-X libraries for Data Science for their workflows. It is broken into two sections:
 
 1. [Quick Install](colab-quick) - applicable for most users and quickly installs all the stable packages.
 2. [Custom Setup Instructions](colab-custom) - step by step set up instructions covering the **must haves** for when a user needs to adapt instance to their workflows.

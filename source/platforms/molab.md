@@ -3,7 +3,7 @@ short_title: "molab"
 review_priority: "p1"
 ---
 
-# marimo notebooks on molab
+# Molab
 
 [molab](https://molab.marimo.io) is a free hosted service for running
 [marimo](https://marimo.io) notebooks in the cloud. You can attach an NVIDIA

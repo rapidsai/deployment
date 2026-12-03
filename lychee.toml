@@ -16,6 +16,7 @@ exclude = [
   '^https://azuremarketplace\.microsoft\.com/',
   '^https://console\.cloud\.google\.com/',
   '^https://www\.gnu\.org/',
+  '^https://www\.snowflake\.com/',
   # Requires an NGC login (401).
   '^https://org\.ngc\.nvidia\.com/',
   # Dask dashboards and cluster-local endpoints captured in notebook outputs.

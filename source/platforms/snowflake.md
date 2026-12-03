@@ -1,3 +1,8 @@
+---
+short_title: "Snowflake"
+review_priority: "p1"
+---
+
 # Snowflake
 
 You can access `cuDF` and `cuML` in [Snowflake Notebooks in Workspaces (Jupyter compatible)](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-overview)
