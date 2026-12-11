@@ -33,7 +33,7 @@ the **Packages** panel instead.
 1. Paste the following line into the package input and select **Add**.
 
    ```text
-   --extra-index-url={{ rapids_pip_index }} cudf-cu{{ rapids_cuda_major }}=={{ rapids_pip_version }} cuml-cu{{ rapids_cuda_major }}=={{ rapids_pip_version }}
+   {{ rapids_pip_index }} cudf-cu{{ rapids_cuda_major }}=={{ rapids_pip_version }} cuml-cu{{ rapids_cuda_major }}=={{ rapids_pip_version }}
    ```
 
    ```{figure} /_static/images/platforms/molab/packages-panel.png
