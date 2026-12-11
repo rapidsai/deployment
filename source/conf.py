@@ -26,13 +26,8 @@ stable_version = "26.12"
 nightly_version = "27.02"
 cuda_major = "13"  # drives container tags and pip wheel suffixes (cudf-cu13, ...)
 python_version = "3.14"  # Python version for conda commands
-
-# TODO: remove this branching when 'stable_version' is 26.12
-# ref: https://github.com/rapidsai/docker/pull/920
-if stable_version == "26.10":
-    tag_suffix = f"cuda{cuda_major}-py{python_version}"
-else:
-    tag_suffix = f"cuda{cuda_major}"
+# Container tags no longer include the Python version (rapidsai/docker#920)
+tag_suffix = f"cuda{cuda_major}"
 
 stable_cuda_range = (
     "cuda-version>=13.0,<=13.4"  # CUDA version pins on Conda for the stable release
