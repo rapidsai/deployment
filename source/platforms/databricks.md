@@ -30,8 +30,7 @@ Navigate to the top-left **Workspace** tab and click on your **Home** directory 
 set -e
 
 # Install libraries
-pip install \
-    --extra-index-url={{rapids_pip_index}} \
+pip install {{rapids_pip_index}} \
     "cudf-cu{{rapids_cuda_major}}=={{rapids_pip_version}}" "cuml-cu{{rapids_cuda_major}}=={{rapids_pip_version}}"
 ```
 
@@ -93,8 +92,7 @@ Choose the **Standard** environment rather than the **AI** environment. The AI e
 Install the libraries into your notebook environment.
 
 ```python
-%pip install \
-    --extra-index-url={{rapids_pip_index}} \
+%pip install {{rapids_pip_index}} \
     "cudf-cu{{rapids_cuda_major}}=={{rapids_pip_version}}" "cuml-cu{{rapids_cuda_major}}=={{rapids_pip_version}}"
 ```
 
